@@ -18,6 +18,9 @@ export const dolares = [
   "tarjeta",
 ];
 
+// Días que muestra el gráfico del dólar oficial (pon 0 para ocultarlo).
+export const diasGraficoDolar = 30;
+
 // --- ACCIONES Y CEDEARS ----------------------------------------------
 // Usa el código (ticker) con el que cotiza en BYMA, en mayúsculas.
 // Sirve tanto para CEDEARs (ej. "AAPL") como para acciones argentinas

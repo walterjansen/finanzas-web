@@ -1,10 +1,16 @@
-import { seccionDolar, seccionAcciones, seccionCriptos, type Seccion } from "../lib/datos";
-import { minutosDeActualizacion } from "../lista";
+import { seccionDolar, seccionAcciones, seccionCriptos, historicoOficial, type Seccion } from "../lib/datos";
+import { minutosDeActualizacion, diasGraficoDolar } from "../lista";
+import GraficoDolar from "../components/GraficoDolar";
 
 export const revalidate = 300;
 
 export default async function Inicio() {
-  const secciones = await Promise.all([seccionDolar(), seccionAcciones(), seccionCriptos()]);
+  const [dolar, acciones, criptos, historico] = await Promise.all([
+    seccionDolar(),
+    seccionAcciones(),
+    seccionCriptos(),
+    historicoOficial(),
+  ]);
   const ahora = new Date().toLocaleString("es-AR", {
     timeZone: "America/Argentina/Buenos_Aires",
     dateStyle: "medium",
@@ -19,9 +25,22 @@ export default async function Inicio() {
           Actualizado {ahora} · se renueva cada {minutosDeActualizacion} minutos
         </p>
       </header>
-      {secciones.map((s) => (
-        <Bloque key={s.titulo} seccion={s} />
-      ))}
+      <Bloque seccion={dolar} />
+      {diasGraficoDolar > 0 && (
+        <section>
+          <div className="titulo">
+            <h2>Dólar oficial, últimos {diasGraficoDolar} días</h2>
+            <span>Precio de venta · ArgentinaDatos</span>
+          </div>
+          {historico.error ? (
+            <p className="error">No se pudieron cargar los datos ({historico.error}).</p>
+          ) : (
+            <GraficoDolar puntos={historico.puntos} />
+          )}
+        </section>
+      )}
+      <Bloque seccion={acciones} />
+      <Bloque seccion={criptos} />
     </main>
   );
 }

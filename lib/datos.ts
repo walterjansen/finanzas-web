@@ -1,4 +1,4 @@
-import { dolares, acciones, criptos, minutosDeActualizacion } from "../lista";
+import { dolares, acciones, criptos, minutosDeActualizacion, diasGraficoDolar } from "../lista";
 
 const revalidate = minutosDeActualizacion * 60;
 
@@ -98,6 +98,28 @@ export async function seccionCriptos(): Promise<Seccion> {
     base.error = mensaje(e);
   }
   return base;
+}
+
+export type Punto = { fecha: string; venta: number };
+
+// Histórico diario del dólar oficial · ArgentinaDatos
+export async function historicoOficial(): Promise<{ puntos: Punto[]; error?: string }> {
+  if (diasGraficoDolar <= 0) return { puntos: [] };
+  try {
+    type H = { fecha: string; venta: number | null };
+    const res = await fetch("https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial", {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) throw new Error(`La fuente respondió ${res.status}`);
+    const datos = (await res.json()) as H[];
+    const desde = new Date(Date.now() - diasGraficoDolar * 86400000).toISOString().slice(0, 10);
+    const puntos = datos
+      .filter((d) => d.fecha >= desde && d.venta != null)
+      .map((d) => ({ fecha: d.fecha, venta: d.venta as number }));
+    return { puntos };
+  } catch (e) {
+    return { puntos: [], error: mensaje(e) };
+  }
 }
 
 function fechaCorta(iso: string) {

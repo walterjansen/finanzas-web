@@ -48,3 +48,13 @@ td small { display: block; color: var(--tenue); font-size: 11px; margin-top: 2px
 .sube { color: var(--sube); }
 .baja { color: var(--baja); }
 .error { color: var(--baja); margin: 8px 0; }
+:root { --serie: #2563eb; }
+@media (prefers-color-scheme: dark) { :root { --serie: #60a5fa; } }
+.grafico svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.lectura { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin: 4px 0 8px; font-size: 13px; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.lectura strong { color: var(--texto); font-size: 18px; font-weight: 600; }
+.grilla { stroke: var(--borde); stroke-width: 1; }
+.eje { fill: var(--tenue); font-size: 12px; font-variant-numeric: tabular-nums; }
+.serie { fill: none; stroke: var(--serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cruz { stroke: var(--tenue); stroke-width: 1; stroke-dasharray: 3 3; }
+.punto { fill: var(--serie); stroke: var(--panel); stroke-width: 2; }
