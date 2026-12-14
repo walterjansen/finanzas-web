@@ -35,6 +35,7 @@ export const acciones = [
   "PAGS",
   "SID",
   "STNE",
+  "NIO",
   "VALE",
   "XP",
   "XPEV",
