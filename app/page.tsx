@@ -14,7 +14,7 @@ export default async function Inicio() {
   return (
     <main>
       <header>
-        <h1>Mercados</h1>
+        <h1>Mercados - Info de interés para Walter</h1>
         <p className="sub">
           Actualizado {ahora} · se renueva cada {minutosDeActualizacion} minutos
         </p>
