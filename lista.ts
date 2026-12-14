@@ -31,7 +31,6 @@ export const acciones = [
   "ETHA",
   "EWZ",
   "GLOB",
-  "NIO",
   "NKE",
   "PAGS",
   "SID",
